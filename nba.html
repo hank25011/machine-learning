@@ -12,53 +12,209 @@
 <div class="title"><h1>自主分析：NBA 是怎麼變成三分球時代的？</h1></div>
 </div></header>
 <main><div class="wrap">
-<h2>問題背景</h2>
-<p>NBA 球隊投的三分球越來越多。我想知道：<strong>投得多，就比較會贏嗎？</strong> 還是投得準比較重要？</p>
-<h2>資料與方法</h2>
-<ul>
-<li><strong>資料</strong>：Kaggle 的 NBA Stats (1947-present) 公開資料，取有三分線之後的 47 季，共 1,314 筆球隊球季資料。</li>
-<li><strong>整理</strong>：原始檔的 2025、2026 季後賽欄位有錯，已修正成每季 16 隊。進行中的 2027 球季不使用。</li>
-<li><strong>方法</strong>：EDA 和 PCA（W2）、決策樹和隨機森林（W4）、時間序列和 LSTM（W15）。</li>
-</ul>
+<h2>這份分析在問什麼</h2>
+<p>NBA 球隊投的三分球越來越多。我想知道這件事怎麼發生，以及<strong>投得多是不是就會贏</strong>。四個結果依序回答四個問題：</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">步驟</th>
+<th style="text-align: left;">問題</th>
+<th style="text-align: left;">使用方法</th>
+<th style="text-align: left;">答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">結果一</td>
+<td style="text-align: left;">三分球真的變多了嗎？</td>
+<td style="text-align: left;">EDA</td>
+<td style="text-align: left;">變成約 14 倍</td>
+</tr>
+<tr>
+<td style="text-align: left;">結果二</td>
+<td style="text-align: left;">球隊打法跟著變了嗎？</td>
+<td style="text-align: left;">PCA、K-means</td>
+<td style="text-align: left;">變了，自動分出三種打法</td>
+</tr>
+<tr>
+<td style="text-align: left;">結果三</td>
+<td style="text-align: left;">投得多就會贏嗎？</td>
+<td style="text-align: left;">決策樹、隨機森林、混淆矩陣、AUC</td>
+<td style="text-align: left;">不會，投得準和防守才重要</td>
+</tr>
+<tr>
+<td style="text-align: left;">結果四</td>
+<td style="text-align: left;">2026-27 會怎麼樣？</td>
+<td style="text-align: left;">ARIMA、LSTM、隨機森林</td>
+<td style="text-align: left;">三分出手維持高檔</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>資料</strong>：Kaggle 的 NBA Stats (1947-present) 公開資料，取有三分線之後的 47 個完整球季，共 1,314 筆球隊資料。原始檔的 2025、2026 季後賽欄位有錯，已修正成每季 16 隊。球季以結束年份表示，例如 2026 是 2025-26 球季。</p>
 <h2>結果一：三分出手變成約 14 倍</h2>
-<p>每 100 回合的三分出手，從 1980 年的 2.7 次，增加到 2026 年的 37.1 次。1995 到 1997 年的突起，是因為聯盟曾把三分線縮短。</p>
-<p><img class="full" alt="每 100 回合三分出手次數的變化" src="nba_fig1_trend.png" /></p>
-<h2>結果二：不同年代的球隊，風格明顯不同</h2>
-<p>PCA 沒有用到年份，但三個年代的球隊大致分開。越往右，三分投得越多，搶進攻籃板越少。兩個主成分合計保留 55.4% 的資訊。</p>
-<p><img class="full" alt="PCA 球隊風格分布圖" src="nba_fig2_pca.png" /></p>
+<p><strong>使用方法：EDA（探索式資料分析）</strong></p>
+<ul>
+<li><strong>資料整理</strong>：檢查缺漏值和錯誤欄位，排除還沒打完的球季。</li>
+<li><strong>公平比較</strong>：各年代比賽節奏不同，所以用「每 100 回合」的次數，不用每場次數。</li>
+<li><strong>敘述統計</strong>：算出每一季各隊的平均。</li>
+<li><strong>視覺化</strong>：用折線圖看長期趨勢。</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">球季</th>
+<th style="text-align: right;">三分出手（每 100 回合）</th>
+<th style="text-align: right;">三分命中率</th>
+<th style="text-align: right;">進攻籃板率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1980</td>
+<td style="text-align: right;">2.7</td>
+<td style="text-align: right;">26.3%</td>
+<td style="text-align: right;">33.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">1990</td>
+<td style="text-align: right;">6.7</td>
+<td style="text-align: right;">31.6%</td>
+<td style="text-align: right;">32.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;">2000</td>
+<td style="text-align: right;">14.6</td>
+<td style="text-align: right;">35.3%</td>
+<td style="text-align: right;">28.9%</td>
+</tr>
+<tr>
+<td style="text-align: left;">2010</td>
+<td style="text-align: right;">19.4</td>
+<td style="text-align: right;">35.3%</td>
+<td style="text-align: right;">26.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">2020</td>
+<td style="text-align: right;">33.7</td>
+<td style="text-align: right;">35.8%</td>
+<td style="text-align: right;">22.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">2026</td>
+<td style="text-align: right;">37.1</td>
+<td style="text-align: right;">35.9%</td>
+<td style="text-align: right;">26.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p><img class="full" alt="三分出手和三分命中率的變化" src="nba_fig1_trend.png" /></p>
+<p><strong>重點</strong>：命中率在 2000 年以後就停在 35% 左右，但出手還是一直增加。所以這個時代的改變主要是<strong>投更多</strong>，不是整個聯盟變得更準。1995 到 1997 年的突起，是因為聯盟曾把三分線縮短。</p>
+<h2>結果二：球隊打法真的變了</h2>
+<p><strong>使用方法：PCA 和 K-means</strong></p>
+<ul>
+<li><strong>PCA</strong>：把 10 個數據（三分、籃板、失誤、節奏等）壓成 2 個座標，方便畫圖。PCA <strong>不會分群</strong>。</li>
+<li><strong>K-means</strong>：自動把打法相近的球隊分成一群。用轉折法和輪廓係數比較 2 到 7 群，<strong>分 3 群的輪廓係數最高</strong>。</li>
+</ul>
+<p>兩個方法都沒有用到年份。</p>
+<p><img class="full" alt="PCA 與 K-means 分群結果" src="nba_fig2_pca.png" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">K-means 分群</th>
+<th style="text-align: right;">三分出手比例</th>
+<th style="text-align: right;">三分命中率</th>
+<th style="text-align: right;">進攻籃板率</th>
+<th style="text-align: left;">主要年代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A 群：禁區型</td>
+<td style="text-align: right;">5.5%</td>
+<td style="text-align: right;">28.2%</td>
+<td style="text-align: right;">33.0%</td>
+<td style="text-align: left;">1980-1999</td>
+</tr>
+<tr>
+<td style="text-align: left;">B 群：過渡型</td>
+<td style="text-align: right;">19.7%</td>
+<td style="text-align: right;">35.1%</td>
+<td style="text-align: right;">28.4%</td>
+<td style="text-align: left;">2000-2014</td>
+</tr>
+<tr>
+<td style="text-align: left;">C 群：三分型</td>
+<td style="text-align: right;">36.9%</td>
+<td style="text-align: right;">36.2%</td>
+<td style="text-align: right;">23.5%</td>
+<td style="text-align: left;">2015-2026</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>重點</strong>：電腦自己分出的 3 群，有 <strong>80.1%</strong> 和實際年代一致，代表打法真的隨時代改變。</p>
+<p><strong>深入一點：三分變多，進攻籃板就一定變少嗎？</strong></p>
+<p><img class="full" alt="進攻籃板率的變化" src="nba_fig3_orb.png" /></p>
+<p>不一定。所有年代放在一起看，兩者的相關係數是 -0.78；但只比<strong>同一季</strong>的球隊，就只剩 -0.24。所以大部分是整個聯盟一起改變，不是投三分的球隊就搶不到籃板。進攻籃板率在 2021 年降到最低的 22.2%，2026 年又回到 26.0%，三分出手卻沒有減少。</p>
 <h2>結果三：投得準，比投得多重要</h2>
-<p>用 10 個攻守數據，分辨球隊有沒有進季後賽。1980 到 2018 年訓練，2019 到 2026 年測試。</p>
+<p><strong>使用方法：決策樹和隨機森林</strong></p>
+<ul>
+<li><strong>目標</strong>：用 10 個攻守數據，分辨球隊有沒有進季後賽。不使用勝率，因為那等於先看答案。</li>
+<li><strong>切分</strong>：1980 到 2018 年訓練（1,074 筆），2019 到 2026 年測試（240 筆）。</li>
+<li><strong>評估</strong>：混淆矩陣、準確率、ROC 曲線和 AUC。</li>
+</ul>
+<p><strong>四層決策樹</strong></p>
+<p><a href="nba_fig4_tree.png"><img class="full" alt="四層決策樹" src="nba_fig4_tree.png" /></a></p>
+<p>第一個問題就是<strong>對手有效命中率</strong>，也就是防守。點圖可以放大。</p>
+<p><strong>模型表現</strong></p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align: left;">模型</th>
-<th style="text-align: right;">測試準確率</th>
+<th style="text-align: right;">準確率</th>
+<th style="text-align: right;">有進的隊猜中</th>
+<th style="text-align: right;">沒進的隊猜中</th>
+<th style="text-align: right;">AUC</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">基準：全部猜進季後賽</td>
 <td style="text-align: right;">53.3%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0.500</td>
 </tr>
 <tr>
-<td style="text-align: left;">決策樹</td>
-<td style="text-align: right;">79.2%</td>
+<td style="text-align: left;">決策樹（四層）</td>
+<td style="text-align: right;">78.3%</td>
+<td style="text-align: right;">79.7%</td>
+<td style="text-align: right;">76.8%</td>
+<td style="text-align: right;">0.852</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>隨機森林</strong></td>
 <td style="text-align: right;"><strong>84.6%</strong></td>
+<td style="text-align: right;"><strong>94.5%</strong></td>
+<td style="text-align: right;">73.2%</td>
+<td style="text-align: right;"><strong>0.926</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>再看三個年代的關鍵數據有沒有改變：</p>
-<p><img class="full" alt="三個年代的特徵重要性" src="nba_fig4_importance.png" /></p>
+<p><img class="full" alt="混淆矩陣" src="nba_fig5_confusion.png" /></p>
+<p>隨機森林在 240 筆中猜對 203 筆。128 支季後賽球隊只漏掉 7 支，但有 30 支沒進的球隊被猜成會進，所以它<strong>偏樂觀</strong>。</p>
+<p><img class="full" alt="ROC 曲線" src="nba_fig6_roc.png" /></p>
+<p>AUC 0.926 的意思是：隨機抽一支有進和一支沒進的球隊，模型有 92.6% 的機會給有進的那支比較高的分數。</p>
+<p><strong>哪些數據最重要？</strong></p>
+<p><img class="full" alt="三個年代的特徵重要性" src="nba_fig7_importance.png" /></p>
 <ul>
-<li><strong>防守一直最重要</strong>：三個年代的第一名，都是限制對手的投籃效率（Opp. eFG%）。</li>
-<li><strong>三分命中率（3P%）變重要了</strong>：重要性從接近 0 升到 3.7，和進季後賽的相關係數從 0.17 升到 0.45。</li>
-<li><strong>三分出手比例（3PA share）幾乎沒有影響</strong>：大家都投很多，光是投得多已經不是優勢。</li>
+<li><strong>防守一直最重要</strong>：三個年代的第一名都是對手有效命中率。</li>
+<li><strong>三分命中率變重要了</strong>：重要性從接近 0 升到 3.7，和進季後賽的相關係數從 0.17 升到 0.45。</li>
+<li><strong>三分出手比例幾乎沒有影響</strong>：大家都投很多，光是投得多已經不是優勢。</li>
 </ul>
-<h2>結果四：預測最近 8 季的三分出手</h2>
-<p>用 1980 到 2018 年的資料，預測 2019 到 2026 年。</p>
+<h2>結果四：預測 2026-27 球季</h2>
+<p><strong>使用方法：時間序列（ARIMA、LSTM）和隨機森林</strong></p>
+<p><strong>預測一：三分出手還會增加嗎？</strong></p>
+<p>先用 2018 年以前的資料預測 2019 到 2026 年，看哪個模型最準。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -68,7 +224,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>ARIMA(1,1,2)</strong></td>
+<td style="text-align: left;"><strong>ARIMA</strong></td>
 <td style="text-align: right;"><strong>1.81</strong></td>
 </tr>
 <tr>
@@ -85,15 +241,22 @@
 </tr>
 </tbody>
 </table></div>
-<p><img class="full" alt="三分出手預測" src="nba_fig5_forecast.png" /></p>
-<p>ARIMA 誤差最小，和 W15 的結論一致：資料少的時候，深度學習不一定比較好。LSTM 這裡只有 27 筆訓練樣本。不過所有模型在多數球季都低估了三分球的成長。</p>
-<p><a href="https://github.com/hank25011/machine-learning/blob/main/nba_three_point.ipynb">看完整程式</a></p>
+<p>ARIMA 誤差最小，再用它和全部 47 季的資料預測 2026-27。</p>
+<p><img class="full" alt="2026-27 三分出手預測" src="nba_fig8_forecast.png" /></p>
+<p><strong>重點</strong>：預測每 100 回合出手 <strong>37.8 次</strong>（95% 區間 35.1 到 40.5），比上一季的 37.1 次略高。本季打了約 20 場，目前實際是 38.5 次，落在預測範圍內。三分球時代還沒有退燒。</p>
+<p><strong>預測二：哪些球隊會進季後賽？</strong></p>
+<p>結果三用的是當季數據，屬於找關鍵。這裡改用<strong>上一季</strong>的數據預測<strong>下一季</strong>，才是真正的預測。每個分區取機率最高的 8 隊。</p>
+<p><img class="full" alt="2026-27 季後賽預測" src="nba_fig9_playoffs27.png" /></p>
+<p><strong>重點</strong>：用同樣方法回測 2019 到 2026 年，準確率是 <strong>70.0%</strong>，只比「直接猜跟上一季一樣」的 68.3% 高一點。預測的 16 隊中，目前有 12 隊排在分區前 8。</p>
+<h2>結論</h2>
+<p>NBA 變成三分球時代，是因為整個聯盟一起改變打法。但大家都在投三分之後，<strong>投得多不再是優勢，投得準和守得好才是</strong>。</p>
 <h2>限制</h2>
 <ul>
-<li>用的是球季打完後的數據，所以是<strong>找出關鍵</strong>，不是季前預測。</li>
 <li>重要性和相關係數只代表有關，不代表提高三分命中率就一定能進季後賽。</li>
-<li>時間序列只有一個測試期，換一段時間，結果可能不同。</li>
+<li>季後賽預測只看上一季的球隊數據，不知道交易、選秀和傷兵。</li>
+<li>本季目前的數字只有約 20 場，之後會改變。</li>
 </ul>
+<p><a href="https://github.com/hank25011/machine-learning/blob/main/nba_three_point.ipynb">看完整程式</a></p>
 <div class="next"><a href="index.html">回首頁</a><a class="go" href="https://hank25011.github.io/resume/">看我的簡歷</a></div>
 </div></main>
 </body>
