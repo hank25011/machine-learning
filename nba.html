@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自主分析：NBA 是怎麼變成三分球時代的？｜莊秉翰</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html">決策樹與隨機森林</a><a href="week15.html">時間序列與 LSTM</a><a href="nba.html" aria-current=page>NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
+<div class="title"><h1>自主分析：NBA 是怎麼變成三分球時代的？</h1></div>
+</div></header>
+<main><div class="wrap">
+<h2>問題背景</h2>
+<p>NBA 球隊投的三分球越來越多。我想知道：<strong>投得多，就比較會贏嗎？</strong> 還是投得準比較重要？</p>
+<h2>資料與方法</h2>
+<ul>
+<li><strong>資料</strong>：Kaggle 的 NBA Stats (1947-present) 公開資料，取有三分線之後的 47 季，共 1,314 筆球隊球季資料。</li>
+<li><strong>整理</strong>：原始檔的 2025、2026 季後賽欄位有錯，已修正成每季 16 隊。進行中的 2027 球季不使用。</li>
+<li><strong>方法</strong>：EDA 和 PCA（W2）、決策樹和隨機森林（W4）、時間序列和 LSTM（W15）。</li>
+</ul>
+<h2>結果一：三分出手變成約 14 倍</h2>
+<p>每 100 回合的三分出手，從 1980 年的 2.7 次，增加到 2026 年的 37.1 次。1995 到 1997 年的突起，是因為聯盟曾把三分線縮短。</p>
+<p><img class="full" alt="每 100 回合三分出手次數的變化" src="nba_fig1_trend.png" /></p>
+<h2>結果二：不同年代的球隊，風格明顯不同</h2>
+<p>PCA 沒有用到年份，但三個年代的球隊大致分開。越往右，三分投得越多，搶進攻籃板越少。兩個主成分合計保留 55.4% 的資訊。</p>
+<p><img class="full" alt="PCA 球隊風格分布圖" src="nba_fig2_pca.png" /></p>
+<h2>結果三：投得準，比投得多重要</h2>
+<p>用 10 個攻守數據，分辨球隊有沒有進季後賽。1980 到 2018 年訓練，2019 到 2026 年測試。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;">測試準確率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基準：全部猜進季後賽</td>
+<td style="text-align: right;">53.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">決策樹</td>
+<td style="text-align: right;">79.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>隨機森林</strong></td>
+<td style="text-align: right;"><strong>84.6%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>再看三個年代的關鍵數據有沒有改變：</p>
+<p><img class="full" alt="三個年代的特徵重要性" src="nba_fig4_importance.png" /></p>
+<ul>
+<li><strong>防守一直最重要</strong>：三個年代的第一名，都是限制對手的投籃效率（Opp. eFG%）。</li>
+<li><strong>三分命中率（3P%）變重要了</strong>：重要性從接近 0 升到 3.7，和進季後賽的相關係數從 0.17 升到 0.45。</li>
+<li><strong>三分出手比例（3PA share）幾乎沒有影響</strong>：大家都投很多，光是投得多已經不是優勢。</li>
+</ul>
+<h2>結果四：預測最近 8 季的三分出手</h2>
+<p>用 1980 到 2018 年的資料，預測 2019 到 2026 年。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;">RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>ARIMA(1,1,2)</strong></td>
+<td style="text-align: right;"><strong>1.81</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">LSTM</td>
+<td style="text-align: right;">2.20</td>
+</tr>
+<tr>
+<td style="text-align: left;">漂移預測</td>
+<td style="text-align: right;">2.40</td>
+</tr>
+<tr>
+<td style="text-align: left;">天真預測</td>
+<td style="text-align: right;">5.73</td>
+</tr>
+</tbody>
+</table></div>
+<p><img class="full" alt="三分出手預測" src="nba_fig5_forecast.png" /></p>
+<p>ARIMA 誤差最小，和 W15 的結論一致：資料少的時候，深度學習不一定比較好。LSTM 這裡只有 27 筆訓練樣本。不過所有模型在多數球季都低估了三分球的成長。</p>
+<p><a href="https://github.com/hank25011/machine-learning/blob/main/nba_three_point.ipynb">看完整程式</a></p>
+<h2>限制</h2>
+<ul>
+<li>用的是球季打完後的數據，所以是<strong>找出關鍵</strong>，不是季前預測。</li>
+<li>重要性和相關係數只代表有關，不代表提高三分命中率就一定能進季後賽。</li>
+<li>時間序列只有一個測試期，換一段時間，結果可能不同。</li>
+</ul>
+<div class="next"><a href="index.html">回首頁</a><a class="go" href="https://hank25011.github.io/resume/">看我的簡歷</a></div>
+</div></main>
+</body>
+</html>

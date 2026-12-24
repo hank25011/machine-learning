@@ -1,0 +1,31 @@
+﻿team,abbreviation,playoffs_1yes_0no,w,l,x3p_percent,d_rtg
+Oklahoma City Thunder,OKC,1,64.0,18.0,0.365,107.7
+San Antonio Spurs,SAS,1,62.0,20.0,0.359,111.3
+Detroit Pistons,DET,1,60.0,22.0,0.356,109.7
+Boston Celtics,BOS,1,56.0,26.0,0.367,112.7
+Denver Nuggets,DEN,1,54.0,28.0,0.396,117.4
+Los Angeles Lakers,LAL,1,53.0,29.0,0.359,116.4
+New York Knicks,NYK,1,53.0,29.0,0.373,113.3
+Cleveland Cavaliers,CLE,1,52.0,30.0,0.36,115.1
+Houston Rockets,HOU,1,52.0,30.0,0.364,113.2
+Minnesota Timberwolves,MIN,1,49.0,33.0,0.37,113.5
+Atlanta Hawks,ATL,1,46.0,36.0,0.371,113.7
+Toronto Raptors,TOR,1,46.0,36.0,0.354,113.0
+Orlando Magic,ORL,1,45.0,37.0,0.343,114.3
+Philadelphia 76ers,PHI,1,45.0,37.0,0.349,115.5
+Phoenix Suns,PHO,1,45.0,37.0,0.361,113.9
+Portland Trail Blazers,POR,1,42.0,40.0,0.343,114.7
+Charlotte Hornets,CHO,0,44.0,38.0,0.378,114.4
+Miami Heat,MIA,0,43.0,39.0,0.361,114.5
+Los Angeles Clippers,LAC,0,42.0,40.0,0.368,116.1
+Golden State Warriors,GSW,0,37.0,45.0,0.356,115.6
+Milwaukee Bucks,MIL,0,32.0,50.0,0.387,119.3
+Chicago Bulls,CHI,0,31.0,51.0,0.356,118.1
+Dallas Mavericks,DAL,0,26.0,56.0,0.344,116.5
+New Orleans Pelicans,NOP,0,26.0,56.0,0.347,118.9
+Memphis Grizzlies,MEM,0,25.0,57.0,0.353,118.8
+Sacramento Kings,SAC,0,22.0,60.0,0.34,121.5
+Utah Jazz,UTA,0,22.0,60.0,0.345,122.3
+Brooklyn Nets,BRK,0,20.0,62.0,0.34,119.0
+Indiana Pacers,IND,0,19.0,63.0,0.356,118.8
+Washington Wizards,WAS,0,17.0,65.0,0.359,122.7
