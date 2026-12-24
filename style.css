@@ -33,4 +33,16 @@ main img.full{max-width:100%}
 .next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #cbd6e4;padding-top:22px;margin-top:44px}
 .next .go{background:#1d4e89;color:#fff;padding:8px 22px;text-decoration:none;font-weight:700}
 .next .go:hover{background:#163d6d}
+.report h2{border-top:2px solid #1d4e89;padding-top:26px;margin:60px 0 14px;font-size:25px}
+.report h3{font-size:19px;line-height:1.5;margin:36px 0 10px;color:#1d4e89}
+.report blockquote{background:#edf2f8;padding:14px 20px;margin:22px 0}
+.report blockquote p{margin:0}
+.report table{width:100%}
+.report td{vertical-align:top}
+.report .scroll{margin:18px 0 22px}
+.report .scroll table{margin:0}
+.report .mid table{min-width:560px}
+.report .wide table{min-width:820px}
+.report .mid :is(th,td):first-child,.report .wide :is(th,td):not(:nth-child(2)){white-space:nowrap}
 @media(max-width:560px){body{font-size:16px}.item{grid-template-columns:52px 1fr}th,td{padding-right:14px}}
+@media(max-width:560px){.report h2{font-size:22px;margin-top:48px}.report blockquote{padding:12px 16px}}
