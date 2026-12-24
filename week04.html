@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 4 週：決策樹與隨機森林｜莊秉翰</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html" aria-current=page>決策樹與隨機森林</a><a href="week15.html">時間序列與 LSTM</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
+<div class="title"><h1>第 4 週：決策樹與隨機森林</h1></div>
+</div></header>
+<main><div class="wrap">
+<h2>問題背景</h2>
+<p>決策樹像一連串的「是或不是」問題，容易看懂。隨機森林則是種很多棵樹，再一起投票或平均，通常比較穩定。</p>
+<h2>資料與方法</h2>
+<ul>
+<li><strong>分類</strong>：用花瓣和花萼的大小，判斷鳶尾花的品種。120 筆訓練、30 筆測試。</li>
+<li><strong>迴歸</strong>：預測波士頓各區的房價中位數。434 筆訓練、72 筆測試。</li>
+<li><strong>設定</strong>：隨機森林使用 500 棵樹，所有模型用同一份測試資料比較。</li>
+</ul>
+<h2>實作結果</h2>
+<p><strong>鳶尾花分類</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;">測試準確率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">決策樹</td>
+<td style="text-align: right;">86.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>隨機森林</strong></td>
+<td style="text-align: right;"><strong>90.0%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="鳶尾花決策樹" src="week04_iris_tree.png" /></p>
+<p><strong>波士頓房價預測</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: right;">RMSE（千美元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基準：全部猜平均</td>
+<td style="text-align: right;">7.59</td>
+</tr>
+<tr>
+<td style="text-align: left;">決策樹</td>
+<td style="text-align: right;">6.88</td>
+</tr>
+<tr>
+<td style="text-align: left;">線性迴歸</td>
+<td style="text-align: right;">6.76</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>隨機森林</strong></td>
+<td style="text-align: right;"><strong>5.49</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img class="full" alt="三種模型的預測值與實際值" src="week04_boston_pred.png" /></p>
+<p><img alt="隨機森林的變數重要性" src="week04_boston_importance.png" /></p>
+<p><a href="https://github.com/hank25011/machine-learning/blob/main/week04_trees.R">看完整程式</a></p>
+<h2>結果解讀</h2>
+<ul>
+<li>鳶尾花的測試資料只有 30 筆，兩個模型只差 1 筆，不能說隨機森林一定比較好。</li>
+<li>房價預測中，隨機森林的誤差最小，單一決策樹沒有贏過線性迴歸。</li>
+<li>影響房價最重要的兩個變數，是平均房間數（rm）和低社經地位人口比例（lstat）。</li>
+</ul>
+<p>波士頓房價是 1970 年代的舊資料，其中有一個跟種族有關的變數（b），具有爭議，這裡只用來練習方法。</p>
+<h2>可以怎麼用在籃球</h2>
+<p>把目標換成比賽勝負，把變數換成助攻、籃板、失誤，就能找出影響輸贏的關鍵數據。</p>
+<div class="next"><a href="index.html">回首頁</a><a class="go" href="week15.html">下一頁：時間序列與 LSTM</a></div>
+</div></main>
+</body>
+</html>

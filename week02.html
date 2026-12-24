@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 2 週：EDA 與 PCA｜莊秉翰</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html" aria-current=page>EDA 與 PCA</a><a href="week04.html">決策樹與隨機森林</a><a href="week15.html">時間序列與 LSTM</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
+<div class="title"><h1>第 2 週：EDA 與 PCA</h1></div>
+</div></header>
+<main><div class="wrap">
+<h2>問題背景</h2>
+<p>拿到一份陌生的資料，要先認識它，再做分析。變數太多、畫不成一張圖時，可以用 PCA 把變數濃縮。</p>
+<h2>資料與方法</h2>
+<ul>
+<li><strong>資料</strong>：Palmer Penguins 企鵝資料，共 344 隻。</li>
+<li><strong>EDA</strong>：先看資料大小、變數類型、缺漏值，再畫圖看分布和關係。</li>
+<li><strong>PCA</strong>：把嘴長、嘴厚、翅膀長度、體重這 4 個變數標準化，再濃縮成 2 個。</li>
+</ul>
+<h2>實作結果</h2>
+<p><strong>EDA</strong>：性別有 11 筆缺漏，移除不完整的資料後剩 333 隻。Gentoo 的體重明顯比另外兩種重。</p>
+<p><img alt="三種企鵝的體重盒鬚圖" src="week02_boxplot.png" /></p>
+<p><strong>PCA</strong>：前兩個主成分合計保留 88.2% 的資訊。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">主成分</th>
+<th style="text-align: right;">保留的資訊</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">PC1</td>
+<td style="text-align: right;">68.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;">PC2</td>
+<td style="text-align: right;">19.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">PC3</td>
+<td style="text-align: right;">9.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;">PC4</td>
+<td style="text-align: right;">2.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="PCA 後的企鵝分布圖" src="week02_pca.png" /></p>
+<p>程式：<a href="https://github.com/hank25011/machine-learning/blob/main/week02_eda_penguins.ipynb">EDA</a>、<a href="https://github.com/hank25011/machine-learning/blob/main/week02_pca_penguins.ipynb">PCA</a></p>
+<h2>結果解讀</h2>
+<p>PCA 計算時沒有用到品種，但同品種的企鵝還是會靠在一起。Gentoo 分得很清楚，Adelie 和 Chinstrap 則有部分重疊。PC1 主要反映體型大小：翅膀越長、體重越重，分數越高。</p>
+<p>一定要先標準化。體重的數字有幾千，嘴長只有幾十，不標準化的話，體重會主導結果。</p>
+<h2>可以怎麼用在籃球</h2>
+<p>把企鵝換成球員，把身體數值換成得分、籃板、助攻、抄截，就能用一張圖看出哪些球員的類型相近。</p>
+<div class="next"><a href="index.html">回首頁</a><a class="go" href="week04.html">下一頁：決策樹與隨機森林</a></div>
+</div></main>
+</body>
+</html>
