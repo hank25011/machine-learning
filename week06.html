@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LDA 與 SVM｜莊秉翰</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="doc">
 <header><svg class="court" viewBox="0 0 470 500" aria-hidden="true"><path d="M470 30H330A237 237 0 0 0 330 470H470M470 170H280V330H470M280 190A60 60 0 0 0 280 310M280 190A60 60 0 0 1 280 310M430 210A40 40 0 0 0 430 290M430 220V280"/><circle cx="417" cy="250" r="8"/></svg><div class="wrap">
 <nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html">決策樹與隨機森林</a><a href="week06.html" aria-current=page>LDA 與 SVM</a><a href="week15.html">時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
-<div class="title"><h1>LDA 與 SVM</h1><p>第 6 週作業｜準確率一樣的模型，錯的地方不一定一樣</p></div>
+<div class="title"><h1>LDA 與 SVM</h1><p>第 6 週作業｜分類模型的比較</p></div>
 </div></header>
 <main>
 <div class="wrap">
@@ -25,23 +25,25 @@
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>LDA（線性判別分析）</strong></td>
-<td style="text-align: left;">用一條直線分兩群，假設兩群散開的形狀一樣</td>
+<td style="text-align: left;">看整群的中心和散開程度，畫一條直線分開</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>QDA（二次判別分析）</strong></td>
-<td style="text-align: left;">用曲線分兩群，兩群的形狀可以不同</td>
+<td style="text-align: left;">和 LDA 一樣看整群，但兩群散開的形狀可以不同，所以線是彎的</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Linear SVM（線性支持向量機）</strong></td>
-<td style="text-align: left;">找一條離兩邊都最遠的直線</td>
+<td style="text-align: left;">只看最靠近界線的資料，讓直線離兩邊越遠越好</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>RBF SVM（徑向基支持向量機）</strong></td>
-<td style="text-align: left;">同樣的概念，但線可以彎</td>
+<td style="text-align: left;">和 Linear SVM 一樣，但線可以彎</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>做法</strong>：454 筆用來學習，115 筆用來測試。先用 PCA 把 30 個變數壓成 5 個，再交給四個模型。</p>
+<p>簡單說，<strong>LDA 和 QDA 看整群，SVM 看邊界</strong>。</p></section><section><h2>資料與做法</h2>
+<p>良性 357 筆、惡性 212 筆。454 筆用來學習，115 筆用來測試。</p>
+<p><strong>為什麼要先用 PCA？</strong> 30 個變數裡有很多幾乎重複，例如半徑、周長和面積。QDA 要估計的東西很多，變數太多會不穩定，所以先壓成 5 個，再交給四個模型。</p>
 <figure class=medium><a href="week06_pca.png"><img src="week06_pca.png" alt="良性（B）和惡性（M）腫瘤的 PCA 分布"></a><figcaption>圖 1　良性（B）和惡性（M）腫瘤的 PCA 分布</figcaption></figure>
 <p>良性和惡性大致分得開，中間有一小塊重疊，這裡最容易猜錯。</p></section><section><h2>四個模型的結果</h2>
 <p><strong>Confusion Matrix（混淆矩陣）</strong></p>
@@ -90,7 +92,12 @@
 <blockquote>
 <p><strong>重點</strong>：四個準確率一樣，但錯的地方不同。漏判癌症比虛驚一場嚴重，所以要看 <strong>Recall（召回率）</strong>，QDA 和 Linear SVM 比較適合。</p>
 </blockquote>
-<p>QDA 和 Linear SVM 漏判 1 筆，另外兩個漏判 2 筆。只差 1 筆，不能說它們一定比較好。這是課堂練習，不能用來診斷。</p></section><section class=hoop><h2>可以怎麼用在籃球</h2>
+<p>QDA 和 Linear SVM 漏判 1 筆，另外兩個漏判 2 筆。只差 1 筆，不能說它們一定比較好。這是課堂練習，不能用來診斷。</p>
+<h3>從結果看到的兩件事</h3>
+<ul>
+<li><strong>QDA 可能比 LDA 適合</strong>：惡性腫瘤彼此差異比較大，平均半徑的標準差是 3.20，良性只有 1.78。兩群散開的程度不同，比較符合 QDA 的假設。</li>
+<li><strong>有一筆四個模型都猜錯</strong>：第 74 號惡性腫瘤全部漏判，可能是因為它的特徵很像良性。換模型不一定救得回來。</li>
+</ul></section><section class=hoop><h2>可以怎麼用在籃球</h2>
 <p>比賽的勝和負也是兩類，可以用一樣的方法分類。但在籃球裡，猜錯勝和猜錯負的代價差不多，所以主要看準確率就好。<strong>要看哪個指標，取決於問題是什麼。</strong></p></section><p class="code">程式：<a href="https://github.com/hank25011/machine-learning/blob/main/week06_lda_svm.R">LDA、QDA 與 SVM</a></p>
 <div class="next"><a href="index.html">回首頁</a><a class="btn navy" href="week15.html">下一頁：時間序列與 LSTM</a></div>
 </div>

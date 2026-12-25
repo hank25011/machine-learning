@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>決策樹與隨機森林｜莊秉翰</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="doc">
 <header><svg class="court" viewBox="0 0 470 500" aria-hidden="true"><path d="M470 30H330A237 237 0 0 0 330 470H470M470 170H280V330H470M280 190A60 60 0 0 0 280 310M280 190A60 60 0 0 1 280 310M430 210A40 40 0 0 0 430 290M430 220V280"/><circle cx="417" cy="250" r="8"/></svg><div class="wrap">
 <nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html" aria-current=page>決策樹與隨機森林</a><a href="week06.html">LDA 與 SVM</a><a href="week15.html">時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
-<div class="title"><h1>決策樹與隨機森林</h1><p>第 4 週作業｜看得懂的一棵樹，和比較準的 500 棵樹</p></div>
+<div class="title"><h1>決策樹與隨機森林</h1><p>第 4 週作業｜一棵樹與集思廣益的森林</p></div>
 </div></header>
 <main>
 <div class="wrap">
@@ -32,7 +32,7 @@
 <tr>
 <td style="text-align: left;"><strong>Random Forest（隨機森林）</strong></td>
 <td style="text-align: left;">種 500 棵不同的樹，一起投票或平均</td>
-<td style="text-align: left;">通常比較準</td>
+<td style="text-align: left;">集思廣益，通常比較準</td>
 </tr>
 </tbody>
 </table></div>
@@ -76,8 +76,8 @@
 <blockquote>
 <p><strong>重點</strong>：隨機森林的誤差最小。單一決策樹沒有贏過線性迴歸。</p>
 </blockquote>
-<figure class=medium><a href="week04_boston_importance.png"><img src="week04_boston_importance.png" alt="隨機森林的變數重要性"></a><figcaption>圖 3　隨機森林的變數重要性</figcaption></figure>
-<p>影響房價最重要的兩個變數，是平均房間數（rm）和低社經地位人口比例（lstat）。這是 1970 年代的舊資料，其中有一個跟種族有關的變數（b），具有爭議，這裡只用來練習方法。</p></section><section class=hoop><h2>可以怎麼用在籃球</h2>
+<figure class=medium><a href="week04_boston_importance.png"><img src="week04_boston_importance.png" alt="隨機森林的 Feature Importance（特徵重要性）"></a><figcaption>圖 3　隨機森林的 Feature Importance（特徵重要性）</figcaption></figure>
+<p>越右邊代表越重要。影響房價最重要的兩個特徵，是平均房間數（rm）和低社經地位人口比例（lstat）。這是 1970 年代的舊資料，其中有一個跟種族有關的變數（b），具有爭議，這裡只用來練習方法。</p></section><section class=hoop><h2>可以怎麼用在籃球</h2>
 <p><strong>決策樹</strong>：可以把數據變成一條條規則，教練不用懂模型也看得懂。照著圖往下走，就能看出球隊目前各項指標在什麼程度，以及下一步可以優先注意哪個數據。這是給教練參考的另一個視角，最後怎麼決定，還是要看場上的情況。</p>
 <p><strong>隨機森林</strong>：用很多棵樹一起判斷，可以檢查決策樹找到的關鍵是不是穩定，也能排出哪些數據最重要。</p></section><p class="code">程式：<a href="https://github.com/hank25011/machine-learning/blob/main/week04_trees.R">決策樹與隨機森林</a></p>
 <div class="next"><a href="index.html">回首頁</a><a class="btn navy" href="week06.html">下一頁：LDA 與 SVM</a></div>

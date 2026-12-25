@@ -65,7 +65,7 @@ cat("\n隨機森林變數重要性\n")
 print(round(importance(rf.fit)[order(-importance(rf.fit)[, 1]), ], 2))
 
 png("week04_boston_importance.png", width = 1100, height = 750, res = 150)
-varImpPlot(rf.fit, type = 1, main = "Variable Importance: Boston Housing")
+varImpPlot(rf.fit, type = 1, main = "Feature Importance: Boston Housing")
 dev.off()
 
 png("week04_boston_pred.png", width = 1500, height = 560, res = 150)

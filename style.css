@@ -80,3 +80,4 @@ figcaption{margin-top:12px;border-top:1px solid #e1e8f0;padding-top:9px;font-siz
 @media(max-width:560px){body{font-size:16px}.cms{grid-template-columns:1fr}.doc h2{font-size:22px;padding:10px 14px}.doc section{margin-bottom:46px}.doc .hoop{padding:24px 20px}figure{padding:10px 10px 8px}.scroll th,.scroll td{padding:8px 12px}}
 .doc section.hoop{margin-bottom:26px}
 @media(max-width:720px){.home .why{grid-template-columns:1fr;gap:0}}
+.cols li{padding-left:0}

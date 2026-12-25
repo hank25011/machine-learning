@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NBA 三分球時代：打法如何改變，什麼才是進季後賽的關鍵？｜莊秉翰</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="doc">
 <header><svg class="court" viewBox="0 0 470 500" aria-hidden="true"><path d="M470 30H330A237 237 0 0 0 330 470H470M470 170H280V330H470M280 190A60 60 0 0 0 280 310M280 190A60 60 0 0 1 280 310M430 210A40 40 0 0 0 430 290M430 220V280"/><circle cx="417" cy="250" r="8"/></svg><div class="wrap">
@@ -52,7 +52,6 @@
 </tr>
 </tbody>
 </table></div>
-<p>非監督式沒有給標準答案，讓電腦自己找規律。監督式有給答案，例如球隊有沒有進季後賽。</p>
 <p><strong>資料</strong>：Kaggle 的 NBA Stats (1947-present) 公開資料，取有三分線之後的 47 個完整球季，共 1,314 筆球隊資料。原始檔的 2025、2026 季後賽欄位有錯，已修正成每季 16 隊。球季以結束年份表示，例如 2026 是 2025-26 球季。</p>
 </section><section><h2 id="r1">結果一：三分出手變成約 14 倍</h2>
 <p><strong>使用方法：EDA（探索式資料分析）</strong></p>
@@ -180,11 +179,44 @@
 <p>進攻籃板率在 2021 年降到最低的 22.2%，2026 年又回到 26.0%，三分出手卻沒有減少。</p></section><section><h2 id="r3">結果三：進季後賽的關鍵是防守和命中率，不是三分投得多</h2>
 <p><strong>使用方法：決策樹和隨機森林</strong></p>
 <ul>
-<li><strong>目標</strong>：用 10 個攻守數據，找出哪些和進季後賽最有關。不使用勝率，因為那等於先看答案。</li>
-<li><strong>進攻 6 個</strong>：三分出手比例、三分命中率、兩分命中率、進攻籃板率、失誤率、罰球率。</li>
-<li><strong>防守 4 個</strong>：對手有效命中率、對手失誤率、防守籃板率、對手罰球率。</li>
+<li><strong>目標</strong>：用 10 個攻守數據，找出哪些和進季後賽最有關。</li>
+<li><strong>沒有放勝率</strong>：季後賽本來就看戰績，放進去只會得到「贏得多就會進」，看不出靠什麼贏。</li>
 <li><strong>切分</strong>：1980 到 2018 年訓練（1,074 筆），2019 到 2026 年測試（240 筆）。</li>
 </ul>
+<h3>為什麼選這 10 個數據</h3>
+<p>參考籃球分析常用的<strong>四大因素（Four Factors）</strong>，進攻和防守各看一次：</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">四大因素</th>
+<th style="text-align: left;">進攻</th>
+<th style="text-align: left;">防守</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>投籃</strong></td>
+<td style="text-align: left;">三分出手比例、三分命中率、兩分命中率</td>
+<td style="text-align: left;">對手有效命中率</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>失誤</strong></td>
+<td style="text-align: left;">失誤率</td>
+<td style="text-align: left;">對手失誤率</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>籃板</strong></td>
+<td style="text-align: left;">進攻籃板率</td>
+<td style="text-align: left;">防守籃板率</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>罰球</strong></td>
+<td style="text-align: left;">罰球率</td>
+<td style="text-align: left;">對手罰球率</td>
+</tr>
+</tbody>
+</table></div>
+<p>我也試過加入助攻、抄截和阻攻，準確率沒有提高，最重要的還是對手有效命中率，所以維持這 10 個。</p>
 <h3>Decision Tree（四層決策樹）</h3>
 <p>決策樹用 <strong>Gini</strong> 決定每一步怎麼分，選分完後兩邊最不混雜的條件。Gini 是 0 代表整組都一樣，0.5 代表有進和沒進各一半。</p>
 <figure><a href="nba_fig4_tree.png"><img src="nba_fig4_tree.png" alt="四層決策樹（點圖可以放大）"></a><figcaption>圖 4　四層決策樹（點圖可以放大）</figcaption></figure>
@@ -245,7 +277,7 @@
 </blockquote>
 <figure class=medium><a href="nba_fig6_roc.png"><img src="nba_fig6_roc.png" alt="ROC 曲線"></a><figcaption>圖 6　ROC 曲線</figcaption></figure>
 <p>AUC 0.926 的意思是：隨機抽一支有進和一支沒進的球隊，模型有 92.6% 的機會給有進的那支比較高的分數。</p>
-<p>我也試過 XGBoost、邏輯迴歸、LDA、QDA 和 SVM，準確率都在 83% 到 86% 之間，結論相近。這裡選決策樹和隨機森林，是因為重點在找出關鍵數據，而且決策樹可以直接畫出來看。</p>
+<p>我也試過 XGBoost、邏輯迴歸、LDA、QDA 和 SVM，準確率都在 83% 到 86% 之間，表現差不多。這裡選決策樹，是因為可以從圖上大致理解它是怎麼一步步判斷的；再用隨機森林確認哪些數據最重要。</p>
 <h3>哪些數據最重要</h3>
 <p>把某一個數據打亂，看隨機森林的 AUC 掉多少。掉越多，代表它越重要。</p>
 <figure><a href="nba_fig7_importance.png"><img src="nba_fig7_importance.png" alt="三個年代的特徵重要性"></a><figcaption>圖 7　三個年代的特徵重要性</figcaption></figure>
