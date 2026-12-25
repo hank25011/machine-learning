@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>時間序列與 LSTM｜莊秉翰</title>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body class="doc">
 <header><svg class="court" viewBox="0 0 470 500" aria-hidden="true"><path d="M470 30H330A237 237 0 0 0 330 470H470M470 170H280V330H470M280 190A60 60 0 0 0 280 310M280 190A60 60 0 0 1 280 310M430 210A40 40 0 0 0 430 290M430 220V280"/><circle cx="417" cy="250" r="8"/></svg><div class="wrap">
@@ -90,7 +90,8 @@
 <figure><a href="week15_compare.png"><img src="week15_compare.png" alt="SARIMA 與 LSTM 的 60 個月預測，黑線是實際值"></a><figcaption>圖 1　SARIMA 與 LSTM 的 60 個月預測，黑線是實際值</figcaption></figure>
 <blockquote>
 <p><strong>重點</strong>：不一定。CO₂ 每年固定起伏，又穩定上升，剛好是 <strong>SARIMA</strong> 擅長的。LSTM 需要很多資料，這裡只有 393 筆可以學。</p>
-</blockquote></section><section class=hoop><h2>可以怎麼用在籃球</h2>
+</blockquote>
+<p><strong>限制</strong>：這個結論只對這次的切分成立。老師的講義改用最後 24 個月測試時，結果反過來，LSTM（RMSE 0.293）比 SARIMA（0.429）準。</p></section><section class=hoop><h2>可以怎麼用在籃球</h2>
 <p>預測是籃球迷很愛討論的話題，例如下一場誰會贏、哪一隊會進季後賽。但預測比賽不能只看球隊過去的數據，還有很多外在因素，像是傷兵、交易、賽程密集度和主客場。</p>
 <p>預測的方法也有很多種，所以可以像這次作業一樣，用同一份資料讓不同方法比一次，再選出最準的那個，不一定越複雜的越好。</p></section><p class="code">程式：<a href="https://github.com/hank25011/machine-learning/blob/main/week15_timeseries.ipynb">時間序列與 LSTM</a></p>
 <div class="next"><a href="index.html">回首頁</a><a class="btn navy" href="nba.html">下一頁：NBA 自主分析</a></div>
