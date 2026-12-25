@@ -3,75 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第 15 週：傳統時間序列與 LSTM｜莊秉翰</title>
-<link rel="stylesheet" href="style.css">
+<title>時間序列與 LSTM｜莊秉翰</title>
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body>
-<header><div class="wrap">
-<nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html">決策樹與隨機森林</a><a href="week15.html" aria-current=page>時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
-<div class="title"><h1>第 15 週：傳統時間序列與 LSTM</h1></div>
+<body class="doc">
+<header><svg class="court" viewBox="0 0 470 500" aria-hidden="true"><path d="M470 30H330A237 237 0 0 0 330 470H470M470 170H280V330H470M280 190A60 60 0 0 0 280 310M280 190A60 60 0 0 1 280 310M430 210A40 40 0 0 0 430 290M430 220V280"/><circle cx="417" cy="250" r="8"/></svg><div class="wrap">
+<nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html">決策樹與隨機森林</a><a href="week06.html">LDA 與 SVM</a><a href="week15.html" aria-current=page>時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
+<div class="title"><h1>時間序列與 LSTM</h1><p>第 15 週作業｜越複雜的模型，不一定越準</p></div>
 </div></header>
-<main><div class="wrap">
-<h2>問題背景</h2>
-<p>深度學習一定比傳統方法好嗎？這次作業用同一份資料、同一段測試期，比較 SARIMA 和 LSTM。</p>
-<h2>方法重點</h2>
-<ul>
-<li><strong>資料</strong>：Mauna Loa 大氣 CO₂ 月平均，1958 年 3 月到 2001 年 12 月，共 526 筆。</li>
-<li><strong>切分</strong>：前 466 個月訓練，最後 60 個月測試。</li>
-<li><strong>基準</strong>：天真預測、季節天真預測、漂移預測。</li>
-<li><strong>模型</strong>：以 AIC 選出 SARIMA(1,1,1)(0,1,1)12，再和 LSTM 比較。</li>
-</ul>
-<h2>實作結果</h2>
+<main>
+<div class="wrap">
+<section><h2>這週在問什麼</h2>
+<p>深度學習一定比傳統方法好嗎？這次用同一份資料，讓五個方法都猜最後 60 個月，看誰最準。</p>
+<p><strong>資料</strong>：Mauna Loa 大氣 CO₂ 月平均，1958 年 3 月到 2001 年 12 月，共 526 筆。前 466 個月用來學習，最後 60 個月用來測試。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th style="text-align: left;">模型</th>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">怎麼猜</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Naive（天真預測）</strong></td>
+<td style="text-align: left;">直接猜跟最後一個月一樣</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Seasonal Naive（季節天真預測）</strong></td>
+<td style="text-align: left;">猜跟去年同一個月一樣</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Drift（漂移預測）</strong></td>
+<td style="text-align: left;">照過去的平均速度往上加</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LSTM（長短期記憶網路）</strong></td>
+<td style="text-align: left;">有記憶的神經網路，自己從資料學規律</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SARIMA（季節性時間序列模型）</strong></td>
+<td style="text-align: left;">看長期趨勢，加上每年固定的起伏</td>
+</tr>
+</tbody>
+</table></div>
+<p>前三個是用來比較的基準，後兩個才是主角。</p></section><section><h2>誰猜得最準</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">方法</th>
 <th style="text-align: right;">RMSE</th>
-<th style="text-align: right;">MAE</th>
 <th style="text-align: right;">MASE</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>SARIMA(1,1,1)(0,1,1)12</strong></td>
+<td style="text-align: left;"><strong>SARIMA</strong></td>
 <td style="text-align: right;"><strong>0.945</strong></td>
-<td style="text-align: right;"><strong>0.850</strong></td>
 <td style="text-align: right;"><strong>0.678</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;">LSTM</td>
 <td style="text-align: right;">1.731</td>
-<td style="text-align: right;">1.558</td>
 <td style="text-align: right;">1.244</td>
 </tr>
 <tr>
-<td style="text-align: left;">漂移預測</td>
+<td style="text-align: left;">Drift（漂移預測）</td>
 <td style="text-align: right;">3.208</td>
-<td style="text-align: right;">2.698</td>
 <td style="text-align: right;">2.154</td>
 </tr>
 <tr>
-<td style="text-align: left;">季節天真預測</td>
+<td style="text-align: left;">Seasonal Naive（季節天真預測）</td>
 <td style="text-align: right;">5.727</td>
-<td style="text-align: right;">5.159</td>
 <td style="text-align: right;">4.119</td>
 </tr>
 <tr>
-<td style="text-align: left;">天真預測</td>
+<td style="text-align: left;">Naive（天真預測）</td>
 <td style="text-align: right;">6.188</td>
-<td style="text-align: right;">5.504</td>
 <td style="text-align: right;">4.394</td>
 </tr>
 </tbody>
 </table></div>
-<p><img class="full" alt="SARIMA 與 LSTM 的 60 個月預測比較" src="week15_compare.png" /></p>
-<p><a href="https://github.com/hank25011/machine-learning/blob/main/week15_timeseries.ipynb">看完整程式</a></p>
-<h2>結果解讀</h2>
-<p>SARIMA 的誤差最小。CO₂ 每年固定起伏，又穩定上升，剛好適合 SARIMA；LSTM 只有 393 筆訓練樣本，資料偏少。</p>
-<p>如果改成每個月拿到新資料就重新預測下個月，兩者的差距會縮小：SARIMA 的 RMSE 是 0.307，LSTM 是 0.354。</p>
-<h2>用在籃球上</h2>
-<p>同樣的方法可以觀察球隊每場的進攻、防守效率。不過一季的場次比 CO₂ 資料少很多，也沒有固定的季節規律，所以應該先用簡單的基準，再決定需不需要複雜的模型。</p>
-<div class="next"><a href="index.html">回首頁</a><a class="go" href="nba.html">下一頁：NBA 自主分析</a></div>
-</div></main>
+<ul>
+<li><strong>RMSE</strong>：平均大約猜差多少，越小越準。</li>
+<li><strong>MASE</strong>：跟「猜跟去年同一個月一樣」在學習資料上的平均誤差比，小於 1 就是比它好。</li>
+</ul>
+<figure><a href="week15_compare.png"><img src="week15_compare.png" alt="SARIMA 與 LSTM 的 60 個月預測，黑線是實際值"></a><figcaption>圖 1　SARIMA 與 LSTM 的 60 個月預測，黑線是實際值</figcaption></figure>
+<blockquote>
+<p><strong>重點</strong>：不一定。CO₂ 每年固定起伏，又穩定上升，剛好是 <strong>SARIMA</strong> 擅長的。LSTM 需要很多資料，這裡只有 393 筆可以學。</p>
+</blockquote></section><section class=hoop><h2>可以怎麼用在籃球</h2>
+<p>預測是籃球迷很愛討論的話題，例如下一場誰會贏、哪一隊會進季後賽。但預測比賽不能只看球隊過去的數據，還有很多外在因素，像是傷兵、交易、賽程密集度和主客場。</p>
+<p>預測的方法也有很多種，所以可以像這次作業一樣，用同一份資料讓不同方法比一次，再選出最準的那個，不一定越複雜的越好。</p></section><p class="code">程式：<a href="https://github.com/hank25011/machine-learning/blob/main/week15_timeseries.ipynb">時間序列與 LSTM</a></p>
+<div class="next"><a href="index.html">回首頁</a><a class="btn navy" href="nba.html">下一頁：NBA 自主分析</a></div>
+</div>
+</main>
+<footer><div class="wrap">本網站使用公開資料，不包含球隊未公開的情蒐內容。課堂作業依老師提供的程式執行，自主分析的程式和整理過程有使用 AI 協作。</div></footer>
 </body>
 </html>

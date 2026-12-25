@@ -3,27 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第 2 週：EDA 與 PCA｜莊秉翰</title>
-<link rel="stylesheet" href="style.css">
+<title>EDA 與 PCA｜莊秉翰</title>
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body>
-<header><div class="wrap">
-<nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html" aria-current=page>EDA 與 PCA</a><a href="week04.html">決策樹與隨機森林</a><a href="week15.html">時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
-<div class="title"><h1>第 2 週：EDA 與 PCA</h1></div>
+<body class="doc">
+<header><svg class="court" viewBox="0 0 470 500" aria-hidden="true"><path d="M470 30H330A237 237 0 0 0 330 470H470M470 170H280V330H470M280 190A60 60 0 0 0 280 310M280 190A60 60 0 0 1 280 310M430 210A40 40 0 0 0 430 290M430 220V280"/><circle cx="417" cy="250" r="8"/></svg><div class="wrap">
+<nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html" aria-current=page>EDA 與 PCA</a><a href="week04.html">決策樹與隨機森林</a><a href="week06.html">LDA 與 SVM</a><a href="week15.html">時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
+<div class="title"><h1>EDA 與 PCA</h1><p>第 2 週作業｜先認識資料，再把很多變數濃縮成一張圖</p></div>
 </div></header>
-<main><div class="wrap">
-<h2>問題背景</h2>
-<p>拿到一份陌生的資料，要先認識它，再做分析。變數太多、畫不成一張圖時，可以用 PCA 把變數濃縮。</p>
-<h2>資料與方法</h2>
-<ul>
-<li><strong>資料</strong>：Palmer Penguins 企鵝資料，共 344 隻。</li>
-<li><strong>EDA</strong>：先看資料大小、變數類型、缺漏值，再畫圖看分布和關係。</li>
-<li><strong>PCA</strong>：把嘴長、嘴厚、翅膀長度、體重這 4 個變數標準化，再濃縮成 2 個。</li>
-</ul>
-<h2>實作結果</h2>
-<p><strong>EDA</strong>：性別有 11 筆缺漏，移除不完整的資料後剩 333 隻。Gentoo 的體重明顯比另外兩種重。</p>
-<p><img alt="三種企鵝的體重盒鬚圖" src="week02_boxplot.png" /></p>
-<p><strong>PCA</strong>：前兩個主成分合計保留 88.2% 的資訊。</p>
+<main>
+<div class="wrap">
+<section><h2>這週在問什麼</h2>
+<p>拿到一份陌生的資料，要先認識它，再做分析。這週學了兩個工具：</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: left;">工具</th>
+<th style="text-align: left;">用來做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>EDA（探索式資料分析）</strong></td>
+<td style="text-align: left;">先認識資料：檢查缺漏和錯誤，看平均、分布和趨勢</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PCA（主成分分析）</strong></td>
+<td style="text-align: left;">變數太多、畫不成一張圖時，把它們濃縮成 2 個</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>資料</strong>：Palmer Penguins 企鵝資料，共 344 隻，記錄嘴長、嘴厚、翅膀長度和體重。</p></section><section><h2>EDA 的結果</h2>
+<p>性別有 11 筆缺漏，移除不完整的資料後剩 333 隻。</p>
+<figure class=medium><a href="week02_boxplot.png"><img src="week02_boxplot.png" alt="三種企鵝的體重盒鬚圖"></a><figcaption>圖 1　三種企鵝的體重盒鬚圖</figcaption></figure>
+<blockquote>
+<p><strong>重點</strong>：Gentoo 的體重明顯比另外兩種重。</p>
+</blockquote></section><section><h2>PCA 的結果</h2>
+<p>PCA 只用 4 個身體數值，這 4 項完整的有 342 隻。先標準化，再濃縮成 2 個主成分。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -50,14 +66,20 @@
 </tr>
 </tbody>
 </table></div>
-<p><img alt="PCA 後的企鵝分布圖" src="week02_pca.png" /></p>
-<p>程式：<a href="https://github.com/hank25011/machine-learning/blob/main/week02_eda_penguins.ipynb">EDA</a>、<a href="https://github.com/hank25011/machine-learning/blob/main/week02_pca_penguins.ipynb">PCA</a></p>
-<h2>結果解讀</h2>
-<p>PCA 計算時沒有用到品種，但同品種的企鵝還是會靠在一起。Gentoo 分得很清楚，Adelie 和 Chinstrap 則有部分重疊。PC1 主要反映體型大小：翅膀越長、體重越重，分數越高。</p>
-<p>一定要先標準化。體重的數字有幾千，嘴長只有幾十，不標準化的話，體重會主導結果。</p>
-<h2>可以怎麼用在籃球</h2>
-<p>把企鵝換成球員，把身體數值換成得分、籃板、助攻、抄截，就能用一張圖看出哪些球員的類型相近。</p>
-<div class="next"><a href="index.html">回首頁</a><a class="go" href="week04.html">下一頁：決策樹與隨機森林</a></div>
-</div></main>
+<figure class=medium><a href="week02_pca.png"><img src="week02_pca.png" alt="PCA 後的企鵝分布圖"></a><figcaption>圖 2　PCA 後的企鵝分布圖</figcaption></figure>
+<blockquote>
+<p><strong>重點</strong>：前兩個主成分合計保留 <strong>88.2%</strong> 的資訊。PCA 沒有看過品種，但同品種的企鵝還是會靠在一起。</p>
+</blockquote>
+<ul>
+<li><strong>分得最清楚的是 Gentoo</strong>，Adelie 和 Chinstrap 有部分重疊。</li>
+<li><strong>PC1 主要反映體型</strong>：翅膀越長、體重越重，分數越高。</li>
+<li><strong>一定要先標準化</strong>：體重的數字有幾千，嘴長只有幾十，不標準化的話，體重會主導結果。</li>
+</ul></section><section class=hoop><h2>可以怎麼用在籃球</h2>
+<p><strong>EDA</strong>：拿到球隊或球員數據時，先檢查有沒有缺漏或錯誤，再畫圖看趨勢和差異。例如一位球員的命中率突然變高，要先看他出手幾次，次數太少就不一定準。</p>
+<p><strong>PCA</strong>：現在籃球的數據指標很多，人通常一次只能比較兩三項。PCA 可以同時看所有指標，找出球員之間差異最大的方向，也許能看到我們平常沒注意到的角度。至於這個角度代表什麼，還是要靠懂籃球的人來解讀。</p></section><p class="code">程式：<a href="https://github.com/hank25011/machine-learning/blob/main/week02_eda_penguins.ipynb">EDA</a>、<a href="https://github.com/hank25011/machine-learning/blob/main/week02_pca_penguins.ipynb">PCA</a></p>
+<div class="next"><a href="index.html">回首頁</a><a class="btn navy" href="week04.html">下一頁：決策樹與隨機森林</a></div>
+</div>
+</main>
+<footer><div class="wrap">本網站使用公開資料，不包含球隊未公開的情蒐內容。課堂作業依老師提供的程式執行，自主分析的程式和整理過程有使用 AI 協作。</div></footer>
 </body>
 </html>

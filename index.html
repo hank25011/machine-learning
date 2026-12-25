@@ -3,24 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>機器學習作品集｜莊秉翰</title>
-<link rel="stylesheet" href="style.css">
+<title>機器學習課程作品集｜莊秉翰</title>
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body>
-<header><div class="wrap">
-<nav aria-label="網站選單"><a href="index.html" aria-current=page>首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html">決策樹與隨機森林</a><a href="week15.html">時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
-<div class="title"><h1>機器學習作品集</h1><p>莊秉翰，輔仁大學體育學系運動健康管理組四年級。目前在動作行為研究室，協助輔大籃球隊進行情蒐。這裡挑選了課程中最能用在籃球數據上的方法。</p></div>
+<body class="home">
+<header><svg class="court" viewBox="0 0 470 500" aria-hidden="true"><path d="M470 30H330A237 237 0 0 0 330 470H470M470 170H280V330H470M280 190A60 60 0 0 0 280 310M280 190A60 60 0 0 1 280 310M430 210A40 40 0 0 0 430 290M430 220V280"/><circle cx="417" cy="250" r="8"/></svg><div class="wrap">
+<nav aria-label="網站選單"><a href="index.html" aria-current=page>首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html">決策樹與隨機森林</a><a href="week06.html">LDA 與 SVM</a><a href="week15.html">時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
+<div class="hero"><img src="profile.jpg" alt="莊秉翰"><div><h1>機器學習課程作品集</h1><p class="who">莊秉翰｜輔仁大學體育學系運動健康管理組四年級</p><p>這裡整理了我的課堂作業，挑選的是我認為適合應用在籃球數據分析的幾種方法。</p><a class="btn" href="https://hank25011.github.io/resume/">看完整簡歷</a></div></div>
 </div></header>
-<main><div class="wrap">
-<h2>課堂作業</h2>
-<div class="item"><b>W2</b><div><h3><a href="week02.html">EDA 與 PCA</a></h3><p>把 4 個變數壓成 2 個，保留 88.2% 的資訊。</p><p><strong>用在籃球：</strong>把球員的多項數據畫成一張圖。</p></div></div>
-<div class="item"><b>W4</b><div><h3><a href="week04.html">決策樹與隨機森林</a></h3><p>房價預測中，隨機森林的誤差最小。</p><p><strong>用在籃球：</strong>找出影響勝負的關鍵數據。</p></div></div>
-<div class="item"><b>W15</b><div><h3><a href="week15.html">時間序列與 LSTM</a></h3><p>CO₂ 預測中，SARIMA 勝過 LSTM。</p><p><strong>用在籃球：</strong>觀察球隊表現隨賽季的變化。</p></div></div>
+<main>
+<div class="wrap why"><h2>為什麼修這門課</h2><p>我在體育系修「運動數據應用與比賽表現分析」時，老師介紹現在可以透過 AI，更容易接觸機器學習的數據分析方式。在那之前，我只接觸過決策樹和隨機森林的基本觀念，覺得蠻有趣的，所以來修這門課。</p></div>
+<div class="about"><div class="wrap"><h2>關於我</h2><div class="cols">
+<div><h3>經歷</h3><ul><li>動作行為研究室　成員</li><li>輔大籃球隊　協助情蒐</li><li>運動中心球館部　兼職專員</li></ul></div>
+<div><h3>技能</h3><ul><li>籃球比賽表現分析</li><li>Excel、Power BI、Tableau</li></ul></div>
+<div><h3>證照與研究</h3><ul><li>ERPS 商用數據應用師</li><li>健身體適能教練證 C 級</li><li>UBA 勝負預測研究（決策樹）</li></ul></div>
+</div></div></div>
+<div class="wrap"><h2>課堂作業</h2>
+<div class="row"><b class="w">W2</b><div><h3><a href="week02.html">EDA 與 PCA</a></h3><p>把 4 個變數壓成 2 個，保留 88.2% 的資訊。</p><p><strong>用在籃球：</strong>先檢查數據、看趨勢，再同時比較很多指標，找出平常沒注意到的角度。</p></div><img src="week02_pca.png" alt=""></div>
+<div class="row"><b class="w">W4</b><div><h3><a href="week04.html">決策樹與隨機森林</a></h3><p>房價預測中，隨機森林的誤差最小。</p><p><strong>用在籃球：</strong>看出球隊目前各項指標的程度，以及下一步可以優先注意哪個數據。</p></div><img src="week04_iris_tree.png" alt=""></div>
+<div class="row"><b class="w">W6</b><div><h3><a href="week06.html">LDA 與 SVM</a></h3><p>四個模型判斷腫瘤良性或惡性，準確率都是 98.3%。</p><p><strong>用在籃球：</strong>把比賽分成勝和負，並依照問題選擇要看的指標。</p></div><img src="week06_pca.png" alt=""></div>
+<div class="row"><b class="w">W15</b><div><h3><a href="week15.html">時間序列與 LSTM</a></h3><p>CO₂ 預測中，SARIMA 勝過 LSTM。</p><p><strong>用在籃球：</strong>比較不同的預測方法，並思考傷兵、賽程等外在因素。</p></div><img src="week15_compare.png" alt=""></div>
 <h2>額外自主分析</h2>
-<div class="main-item"><h3><a href="nba.html">NBA 三分球時代：打法如何改變，什麼才是進季後賽的關鍵？</a></h3><p>分析 47 季、1,314 筆球隊資料，用上前面三份作業的方法，並預測 2026-27 球季。結論：拉開差距的是防守，以及三分投得準不準，不是投得多。</p></div>
-<h2>資料與 AI 使用說明</h2>
-<p>本網站使用公開資料，不包含球隊未公開的情蒐內容。課堂作業依老師提供的程式執行，自主分析的程式和整理過程有使用 AI 協作。</p>
-<div class="next"><a href="https://hank25011.github.io/resume/">看我的簡歷</a><a class="go" href="week02.html">開始看作業</a></div>
-</div></main>
+<div class="feature"><div><h3>NBA 三分球時代：打法如何改變，什麼才是進季後賽的關鍵？</h3><p>分析 47 季、1,314 筆球隊資料，並預測 2026-27 球季。拉開差距的是防守，以及三分投得準不準，不是投得多。</p><a class="btn" href="nba.html">看完整分析</a></div><img src="nba_fig2_pca.png" alt=""></div>
+</div>
+</main>
+<footer><div class="wrap">本網站使用公開資料，不包含球隊未公開的情蒐內容。課堂作業依老師提供的程式執行，自主分析的程式和整理過程有使用 AI 協作。</div></footer>
 </body>
 </html>

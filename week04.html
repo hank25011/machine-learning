@@ -3,45 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第 4 週：決策樹與隨機森林｜莊秉翰</title>
-<link rel="stylesheet" href="style.css">
+<title>決策樹與隨機森林｜莊秉翰</title>
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body>
-<header><div class="wrap">
-<nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html" aria-current=page>決策樹與隨機森林</a><a href="week15.html">時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
-<div class="title"><h1>第 4 週：決策樹與隨機森林</h1></div>
+<body class="doc">
+<header><svg class="court" viewBox="0 0 470 500" aria-hidden="true"><path d="M470 30H330A237 237 0 0 0 330 470H470M470 170H280V330H470M280 190A60 60 0 0 0 280 310M280 190A60 60 0 0 1 280 310M430 210A40 40 0 0 0 430 290M430 220V280"/><circle cx="417" cy="250" r="8"/></svg><div class="wrap">
+<nav aria-label="網站選單"><a href="index.html">首頁</a><a href="week02.html">EDA 與 PCA</a><a href="week04.html" aria-current=page>決策樹與隨機森林</a><a href="week06.html">LDA 與 SVM</a><a href="week15.html">時間序列與 LSTM</a><a href="nba.html">NBA 自主分析</a><a href="https://hank25011.github.io/resume/">簡歷</a></nav>
+<div class="title"><h1>決策樹與隨機森林</h1><p>第 4 週作業｜看得懂的一棵樹，和比較準的 500 棵樹</p></div>
 </div></header>
-<main><div class="wrap">
-<h2>問題背景</h2>
-<p>決策樹像一連串的「是或不是」問題，容易看懂。隨機森林則是種很多棵樹，再一起投票或平均，通常比較穩定。</p>
-<h2>資料與方法</h2>
-<ul>
-<li><strong>分類</strong>：用花瓣和花萼的大小，判斷鳶尾花的品種。120 筆訓練、30 筆測試。</li>
-<li><strong>迴歸</strong>：預測波士頓各區的房價中位數。434 筆訓練、72 筆測試。</li>
-<li><strong>設定</strong>：隨機森林使用 500 棵樹，所有模型用同一份測試資料比較。</li>
-</ul>
-<h2>實作結果</h2>
-<p><strong>鳶尾花分類</strong></p>
+<main>
+<div class="wrap">
+<section><h2>這週在問什麼</h2>
+<p>一棵樹和很多棵樹，哪一種猜得比較準？</p>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th style="text-align: left;">模型</th>
-<th style="text-align: right;">測試準確率</th>
+<th style="text-align: left;">白話意思</th>
+<th style="text-align: left;">優點</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">決策樹</td>
-<td style="text-align: right;">86.7%</td>
+<td style="text-align: left;"><strong>Decision Tree（決策樹）</strong></td>
+<td style="text-align: left;">一連串的是非題，一路問到答案</td>
+<td style="text-align: left;">看得懂</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>隨機森林</strong></td>
-<td style="text-align: right;"><strong>90.0%</strong></td>
+<td style="text-align: left;"><strong>Random Forest（隨機森林）</strong></td>
+<td style="text-align: left;">種 500 棵不同的樹，一起投票或平均</td>
+<td style="text-align: left;">通常比較準</td>
 </tr>
 </tbody>
 </table></div>
-<p><img alt="鳶尾花決策樹" src="week04_iris_tree.png" /></p>
-<p><strong>波士頓房價預測</strong></p>
+<p>這週做了兩個練習：<strong>分類</strong>（猜是哪一種）和<strong>迴歸</strong>（猜數字是多少）。</p></section><section><h2>練習一：鳶尾花是哪個品種？</h2>
+<p>用花瓣和花萼的大小判斷品種。120 筆用來學習，30 筆用來測試。</p>
+<figure class=medium><a href="week04_iris_tree.png"><img src="week04_iris_tree.png" alt="鳶尾花決策樹"></a><figcaption>圖 1　鳶尾花決策樹</figcaption></figure>
+<p><strong>Confusion Matrix（混淆矩陣）</strong></p>
+<div class="cms"><table class="cm"><caption>Decision Tree（決策樹）</caption><thead><tr><td></td><th scope="col">Predicted:<br>setosa</th><th scope="col">Predicted:<br>versicolor</th><th scope="col">Predicted:<br>virginica</th></tr></thead><tbody><tr><th scope="row">Actual:<br>setosa</th><td class="ok">10</td><td class="">0</td><td class="">0</td></tr><tr><th scope="row">Actual:<br>versicolor</th><td class="">0</td><td class="ok">8</td><td class="bad">2</td></tr><tr><th scope="row">Actual:<br>virginica</th><td class="">0</td><td class="bad">2</td><td class="ok">8</td></tr></tbody></table><table class="cm"><caption>Random Forest（隨機森林）</caption><thead><tr><td></td><th scope="col">Predicted:<br>setosa</th><th scope="col">Predicted:<br>versicolor</th><th scope="col">Predicted:<br>virginica</th></tr></thead><tbody><tr><th scope="row">Actual:<br>setosa</th><td class="ok">10</td><td class="">0</td><td class="">0</td></tr><tr><th scope="row">Actual:<br>versicolor</th><td class="">0</td><td class="ok">9</td><td class="bad">1</td></tr><tr><th scope="row">Actual:<br>virginica</th><td class="">0</td><td class="bad">2</td><td class="ok">8</td></tr></tbody></table></div><p class="note">列是實際答案，欄是模型的猜測。深色格是猜對，淺橘色格是猜錯。</p>
+<blockquote>
+<p><strong>重點</strong>：決策樹的 Accuracy（準確率）是 <strong>86.7%</strong>，隨機森林是 <strong>90.0%</strong>。setosa 全部猜對，猜錯的都是把 versicolor 和 virginica 搞混。</p>
+</blockquote>
+<p>測試資料只有 30 筆，兩個模型只差 1 筆，不能說隨機森林一定比較好。</p></section><section><h2>練習二：房價是多少？</h2>
+<p>預測波士頓各區的房價中位數。434 筆用來學習，72 筆用來測試。RMSE 是平均大約猜差多少，越小越準。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -55,32 +59,30 @@
 <td style="text-align: right;">7.59</td>
 </tr>
 <tr>
-<td style="text-align: left;">決策樹</td>
+<td style="text-align: left;">Decision Tree（決策樹）</td>
 <td style="text-align: right;">6.88</td>
 </tr>
 <tr>
-<td style="text-align: left;">線性迴歸</td>
+<td style="text-align: left;">Linear Regression（線性迴歸）</td>
 <td style="text-align: right;">6.76</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>隨機森林</strong></td>
+<td style="text-align: left;"><strong>Random Forest（隨機森林）</strong></td>
 <td style="text-align: right;"><strong>5.49</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p><img class="full" alt="三種模型的預測值與實際值" src="week04_boston_pred.png" /></p>
-<p><img alt="隨機森林的變數重要性" src="week04_boston_importance.png" /></p>
-<p><a href="https://github.com/hank25011/machine-learning/blob/main/week04_trees.R">看完整程式</a></p>
-<h2>結果解讀</h2>
-<ul>
-<li>鳶尾花的測試資料只有 30 筆，兩個模型只差 1 筆，不能說隨機森林一定比較好。</li>
-<li>房價預測中，隨機森林的誤差最小，單一決策樹沒有贏過線性迴歸。</li>
-<li>影響房價最重要的兩個變數，是平均房間數（rm）和低社經地位人口比例（lstat）。</li>
-</ul>
-<p>波士頓房價是 1970 年代的舊資料，其中有一個跟種族有關的變數（b），具有爭議，這裡只用來練習方法。</p>
-<h2>可以怎麼用在籃球</h2>
-<p>把目標換成比賽勝負，把變數換成助攻、籃板、失誤，就能找出影響輸贏的關鍵數據。</p>
-<div class="next"><a href="index.html">回首頁</a><a class="go" href="week15.html">下一頁：時間序列與 LSTM</a></div>
-</div></main>
+<figure><a href="week04_boston_pred.png"><img src="week04_boston_pred.png" alt="三種模型的預測值與實際值，越靠近紅線越準"></a><figcaption>圖 2　三種模型的預測值與實際值，越靠近紅線越準</figcaption></figure>
+<blockquote>
+<p><strong>重點</strong>：隨機森林的誤差最小。單一決策樹沒有贏過線性迴歸。</p>
+</blockquote>
+<figure class=medium><a href="week04_boston_importance.png"><img src="week04_boston_importance.png" alt="隨機森林的變數重要性"></a><figcaption>圖 3　隨機森林的變數重要性</figcaption></figure>
+<p>影響房價最重要的兩個變數，是平均房間數（rm）和低社經地位人口比例（lstat）。這是 1970 年代的舊資料，其中有一個跟種族有關的變數（b），具有爭議，這裡只用來練習方法。</p></section><section class=hoop><h2>可以怎麼用在籃球</h2>
+<p><strong>決策樹</strong>：可以把數據變成一條條規則，教練不用懂模型也看得懂。照著圖往下走，就能看出球隊目前各項指標在什麼程度，以及下一步可以優先注意哪個數據。這是給教練參考的另一個視角，最後怎麼決定，還是要看場上的情況。</p>
+<p><strong>隨機森林</strong>：用很多棵樹一起判斷，可以檢查決策樹找到的關鍵是不是穩定，也能排出哪些數據最重要。</p></section><p class="code">程式：<a href="https://github.com/hank25011/machine-learning/blob/main/week04_trees.R">決策樹與隨機森林</a></p>
+<div class="next"><a href="index.html">回首頁</a><a class="btn navy" href="week06.html">下一頁：LDA 與 SVM</a></div>
+</div>
+</main>
+<footer><div class="wrap">本網站使用公開資料，不包含球隊未公開的情蒐內容。課堂作業依老師提供的程式執行，自主分析的程式和整理過程有使用 AI 協作。</div></footer>
 </body>
 </html>
